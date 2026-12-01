@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACR AUTOS | Vehículos Seminuevos Seleccionados en Guaranda</title>
+  <meta name="description" content="Compra y venta de vehículos seminuevos seleccionados en Guaranda, Ecuador. Documentación al día, crédito directo y trato transparente.">
+  <meta name="theme-color" content="#09090b">
+
+  <!-- Favicon SVG instantáneo (luego lo puedes cambiar por tu logo) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090b'/%3E%3Ccircle cx='50' cy='14' r='6' fill='%23e62e2d'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='22' fill='%23ffffff'%3EACR%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph (vista previa al compartir en WhatsApp, Facebook y TikTok) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ACR AUTOS | Vehículos Seminuevos Seleccionados">
+  <meta property="og:description" content="Explora nuestro inventario actualizado en Guaranda. Fotos HD, videos en TikTok, documentación al día y crédito directo.">
+  <!-- Cuando subas tu logo o portada a Cloudinary, pega su enlace aquí abajo -->
+  <meta property="og:image" content="">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-contenido">
+      <a href="index.html" class="logo">
+        <span class="logo-marca"></span>
+        ACR <span>AUTOS</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#inventario">Catálogo</a>
+        <a href="#seccionVendidos">Vendidos</a>
+        <a href="#servicios">Vende o Encarga</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <a href="https://wa.me/593939190613?text=Hola%20ACR%20AUTOS,%20deseo%20informaci%C3%B3n%20sobre%20los%20veh%C3%ADculos%20disponibles." target="_blank" class="btn-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-contenido">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        Seminuevos seleccionados • Guaranda, Ecuador
+      </div>
+      <h1>Tu próximo vehículo, sin sorpresas ni intermediarios.</h1>
+      <p>Revisamos cada unidad a detalle — mecánica, estética y documentos en regla — para que compres con total respaldo y transparencia.</p>
+      <div class="hero-acciones">
+        <a href="#inventario" class="btn-cta btn-cta-primario">
+          Ver vehículos disponibles
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#servicios" class="btn-cta btn-cta-secundario">Vende o encarga tu auto</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="contenedor" id="inventario">
+    <div class="filtros-wrapper">
+      <section class="filtros">
+        <div class="campo-busqueda">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="buscador" placeholder="Buscar marca, modelo o año...">
+        </div>
+        <select id="filtroEstado">
+          <option value="">Inventario activo</option>
+          <option value="Disponible">Solo disponibles</option>
+          <option value="Reservado">Solo reservados</option>
+          <option value="Vendido">Solo vendidos</option>
+        </select>
+        <select id="filtroTransmision">
+          <option value="">Transmisión</option>
+          <option value="Manual">Manual</option>
+          <option value="Automática">Automática</option>
+        </select>
+        <select id="filtroPrecio">
+          <option value="">Precio máximo</option>
+          <option value="8000">Hasta $8,000</option>
+          <option value="15000">Hasta $15,000</option>
+          <option value="25000">Hasta $25,000</option>
+        </select>
+        <select id="ordenarPor">
+          <option value="recientes">Más recientes</option>
+          <option value="precio-asc">Menor precio</option>
+          <option value="precio-desc">Mayor precio</option>
+        </select>
+      </section>
+    </div>
+
+    <div class="catalogo-barra">
+      <h2 id="tituloInventario">Disponibles ahora</h2>
+      <span id="contadorVehiculos" class="contador-pill">Cargando...</span>
+    </div>
+
+    <section id="gridVehiculos" class="grid-vehiculos"></section>
+
+    <!-- Sección Vendidos Recientemente -->
+    <section id="seccionVendidos" class="seccion-vendidos oculto">
+      <div class="vendidos-header">
+        <div>
+          <span>Historial de entregas</span>
+          <h2>Vendidos recientemente</h2>
+        </div>
+        <span id="contadorVendidos" class="contador-pill">0 vendidos</span>
+      </div>
+      <div id="gridVendidos" class="grid-vehiculos"></div>
+    </section>
+
+    <!-- Sección de confianza -->
+    <section class="seccion-bloque" id="confianza">
+      <div class="seccion-titulo">
+        <span>Respaldo ACR AUTOS</span>
+        <h2>Por qué elegirnos</h2>
+      </div>
+      <div class="ventajas-grid">
+        <div class="ventaja-card">
+          <div class="ventaja-icono">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Documentación al día</h3>
+          <p>Verificamos matrículas, historial y cero multas para garantizar un traspaso directo y sin contratiempos.</p>
+        </div>
+        <div class="ventaja-card">
+          <div class="ventaja-icono">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <h3>Revisión real y transparente</h3>
+          <p>Mostramos cada vehículo con fotos reales, detalles honestos y videos para que conozcas lo que compras.</p>
+        </div>
+        <div class="ventaja-card">
+          <div class="ventaja-icono">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </div>
+          <h3>Crédito directo flexible</h3>
+          <p>Accede a tu vehículo desde el 65% de entrada y financia el saldo de 1 hasta 24 meses plazo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Servicios: Consignación + Pedido Bajo Encargo -->
+    <section class="seccion-bloque" id="servicios">
+      <div class="seccion-titulo">
+        <span>Servicios a tu medida</span>
+        <h2>¿Quieres vender tu auto o buscas uno específico?</h2>
+      </div>
+
+      <div class="servicios-grid">
+        <!-- Vende o consigna tu vehículo -->
+        <div class="servicio-card">
+          <div>
+            <span style="color:var(--acento); font-size:0.74rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;">Compra o Consignación</span>
+            <h3>Vende o consigna tu vehículo</h3>
+            <p>Te ayudamos a vender tu carro de forma rápida y segura, o evaluamos compra directa en Guaranda.</p>
+          </div>
+
+          <form id="formConsigna" class="mini-form">
+            <input type="text" id="consignaModelo" placeholder="Marca y modelo (ej. Chevrolet Sail)" required>
+            <input type="number" id="consignaAnio" placeholder="Año (ej. 2018)" required>
+            <input type="number" id="consignaPrecio" placeholder="Precio esperado USD" required>
+            <input type="text" id="consignaCiudad" value="Guaranda" placeholder="Ciudad" required>
+            <button type="submit" class="btn-cta btn-cta-primario full">Enviar datos por WhatsApp</button>
+          </form>
+        </div>
+
+        <!-- Pedido bajo encargo -->
+        <div class="servicio-card">
+          <div>
+            <span style="color:var(--verde); font-size:0.74rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;">Búsqueda Personalizada</span>
+            <h3>¿No encuentras el modelo que buscas?</h3>
+            <p>Dinos qué vehículo necesitas y tu presupuesto aproximado; nosotros lo ubicamos y revisamos por ti.</p>
+          </div>
+
+          <form id="formEncargo" class="mini-form">
+            <input type="text" id="encargoModelo" placeholder="Modelo que buscas (ej. Kia Sportage)" required>
+            <input type="text" id="encargoAnio" placeholder="Año aprox. (ej. 2017 - 2021)" required>
+            <input type="number" id="encargoPresupuesto" placeholder="Presupuesto aprox. USD" required>
+            <select id="encargoTransmision">
+              <option value="Cualquiera">Transmisión: cualquiera</option>
+              <option value="Manual">Manual</option>
+              <option value="Automática">Automática</option>
+            </select>
+            <button type="submit" class="btn-cta btn-cta-secundario full">Solicitar bajo encargo por WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de contacto -->
+    <section class="seccion-bloque" id="contacto">
+      <div class="contacto-box">
+        <div class="contacto-info">
+          <span style="color:var(--acento); font-size:0.78rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;">Contacto Directo</span>
+          <h2>¿Quieres agendar una visita o prueba de manejo?</h2>
+          <p>Escríbenos o llámanos directamente a cualquiera de nuestras dos líneas de atención en Guaranda.</p>
+        </div>
+
+        <div class="contacto-numeros">
+          <div class="linea-contacto">
+            <div class="linea-datos">
+              <small>Línea de Ventas 1</small>
+              <strong>093 919 0613</strong>
+            </div>
+            <div class="linea-botones">
+              <a href="https://wa.me/593939190613?text=Hola%20ACR%20AUTOS,%20deseo%20consultar%20por%20un%20veh%C3%ADculo." target="_blank" class="btn-mini btn-mini-wa">WhatsApp</a>
+              <a href="tel:+593939190613" class="btn-mini btn-mini-llamar">Llamar</a>
+            </div>
+          </div>
+
+          <div class="linea-contacto">
+            <div class="linea-datos">
+              <small>Línea de Ventas 2</small>
+              <strong>099 979 2859</strong>
+            </div>
+            <div class="linea-botones">
+              <a href="https://wa.me/593999792859?text=Hola%20ACR%20AUTOS,%20deseo%20consultar%20por%20un%20veh%C3%ADculo." target="_blank" class="btn-mini btn-mini-wa">WhatsApp</a>
+              <a href="tel:+593999792859" class="btn-mini btn-mini-llamar">Llamar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-contenido">
+      <div><strong style="color:#fff;">ACR AUTOS</strong> • Guaranda, Ecuador</div>
+      <div>Teléfonos: 0939190613 / 0999792859</div>
+      <div>© 2026 ACR AUTOS. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+
+  <!-- Barra Flotante del Comparador -->
+  <div id="barraComparador" class="comparador-barra oculto">
+    <div id="compResumen" class="comp-resumen"></div>
+    <div class="comp-acciones">
+      <button id="btnAbrirComparador" class="btn-comp-ir" disabled>Comparar (0/2)</button>
+      <button id="btnLimpiarComparador" class="btn-comp-limpiar">Quitar</button>
+    </div>
+  </div>
+
+  <!-- Modal Comparador Lado a Lado -->
+  <div id="modalComparador" class="modal-overlay oculto">
+    <div class="modal-caja">
+      <div class="modal-header">
+        <h3>Comparación lado a lado</h3>
+        <button id="cerrarComparador" class="lb-btn" aria-label="Cerrar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="contenidoComparador"></div>
+    </div>
+  </div>
+
+  <!-- Botón Flotante de WhatsApp -->
+  <div class="wa-flotante" id="waFlotante">
+    <div class="wa-menu" id="waMenu">
+      <div class="wa-menu-titulo">Chatea con ACR AUTOS</div>
+      <div class="wa-menu-sub">Elige una línea para atención inmediata</div>
+      <div class="wa-opciones">
+        <a href="https://wa.me/593939190613?text=Hola%20ACR%20AUTOS,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20veh%C3%ADculos." target="_blank" class="wa-opcion">
+          <div>
+            <strong>Asesor 1</strong>
+            <small>093 919 0613</small>
+          </div>
+          <span>↗</span>
+        </a>
+        <a href="https://wa.me/593999792859?text=Hola%20ACR%20AUTOS,%20quisiera%20informaci%C3%B3n%20sobre%20sus%20veh%C3%ADculos." target="_blank" class="wa-opcion">
+          <div>
+            <strong>Asesor 2</strong>
+            <small>099 979 2859</small>
+          </div>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+    <button class="wa-fab" id="waFab" aria-label="Abrir WhatsApp" title="Escribir por WhatsApp">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </button>
+  </div>
+
+  <div id="toastAviso" class="toast-aviso oculto"></div>
+
+  <script type="module" src="js/catalogo.js"></script>
+</body>
+</html>

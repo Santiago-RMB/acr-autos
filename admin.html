@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin | ACR AUTOS</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .admin-card { background: var(--bg-card); border: 1px solid var(--borde); padding: 1.75rem; border-radius: var(--radio); margin-bottom: 1.5rem; }
+    .admin-card.modo-edicion { border-color: rgba(245, 158, 11, 0.55); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.2); }
+    .form-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin-top: 1.15rem; }
+    .form-grid input, .form-grid select, .form-grid textarea {
+      width: 100%; padding: 0.8rem 0.95rem; background: var(--bg-input); color: var(--texto);
+      border: 1px solid var(--borde); border-radius: var(--radio-sm); font-size: 0.94rem; font-family: inherit;
+    }
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { outline: none; border-color: var(--acento); }
+    .checks-admin { display: flex; flex-wrap: wrap; gap: 1.15rem; padding: 0.4rem 0; color: #cbd5e1; }
+    .checks-admin label { display: flex; align-items: center; gap: 0.45rem; font-size: 0.9rem; cursor: pointer; }
+    .btn-primario { background: var(--acento); color: #fff; border: none; padding: 0.95rem; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.98rem; transition: var(--transicion); }
+    .btn-primario:hover { background: var(--acento-hover); }
+    .btn-primario:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-secundario { background: rgba(255, 255, 255, 0.08); color: var(--texto); border: 1px solid var(--borde); padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn-secundario:hover { background: rgba(255, 255, 255, 0.16); }
+    .btn-editar { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn-editar:hover { background: #2563eb; color: #fff; }
+    .btn-peligro { background: rgba(230, 46, 45, 0.16); color: #fca5a5; border: 1px solid rgba(230, 46, 45, 0.35); padding: 0.5rem 0.85rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn-peligro:hover { background: var(--acento); color: #fff; }
+    .lista-item { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; padding: 1rem 0; border-bottom: 1px solid var(--borde); }
+
+    .zona-fotos { border: 1px dashed var(--borde-hover); border-radius: 12px; padding: 1.1rem; background: rgba(255,255,255,0.02); }
+    .preview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .preview-item {
+      position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
+      border: 2px solid transparent; cursor: pointer; transition: var(--transicion);
+    }
+    .preview-item img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-item.es-portada { border-color: var(--acento); box-shadow: 0 0 16px var(--acento-glow); }
+    .tag-portada {
+      position: absolute; bottom: 0.35rem; left: 0.35rem; background: var(--acento); color: #fff;
+      font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.45rem; border-radius: 6px;
+    }
+    .btn-quitar-foto {
+      position: absolute; top: 0.35rem; right: 0.35rem; width: 24px; height: 24px; border-radius: 50%;
+      border: none; background: rgba(0,0,0,0.75); color: #fff; font-weight: 700; cursor: pointer;
+    }
+
+    @media (min-width: 768px) { .form-grid { grid-template-columns: repeat(2, 1fr); } .full { grid-column: 1 / -1; } }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-contenido">
+      <a href="index.html" class="logo">
+        <span class="logo-marca"></span>
+        ACR <span>AUTOS</span>
+      </a>
+      <button id="btnSalir" class="btn-peligro oculto">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section id="seccionLogin" class="admin-card" style="max-width: 420px; margin: 3rem auto;">
+      <h2>Acceso Administrador</h2>
+      <p style="color:var(--texto-suave); font-size:0.88rem; margin-top:0.25rem;">Inicia sesión para gestionar el inventario.</p>
+      <form id="formLogin" class="form-grid" style="grid-template-columns: 1fr;">
+        <input type="email" id="loginEmail" placeholder="Correo electrónico" required>
+        <input type="password" id="loginPassword" placeholder="Contraseña" required>
+        <button type="submit" class="btn-primario">Iniciar sesión</button>
+        <p id="loginError" style="color: #fca5a5; font-size: 0.88rem;"></p>
+      </form>
+    </section>
+
+    <section id="seccionPanel" class="oculto">
+      <div class="admin-card" id="cardFormulario">
+        <div class="form-header">
+          <h2 id="tituloFormulario">Publicar nuevo vehículo</h2>
+          <button type="button" id="btnCancelarEdicion" class="btn-secundario oculto">Cancelar edición</button>
+        </div>
+
+        <form id="formVehiculo" class="form-grid">
+          <input type="text" id="marca" placeholder="Marca (ej. Kia)" required>
+          <input type="text" id="modelo" placeholder="Modelo (ej. Sportage R)" required>
+          <input type="number" id="anio" placeholder="Año (ej. 2019)" required>
+          <input type="number" id="precio" placeholder="Precio USD (ej. 14500)" required>
+          <input type="number" id="kilometraje" placeholder="Kilometraje (ej. 85000)" required>
+          <input type="text" id="motor" placeholder="Motor (ej. 2.0L)" required>
+
+          <select id="transmision">
+            <option value="Manual">Manual</option>
+            <option value="Automática">Automática</option>
+          </select>
+
+          <select id="combustible">
+            <option value="Gasolina">Gasolina</option>
+            <option value="Diésel">Diésel</option>
+            <option value="Híbrido">Híbrido</option>
+          </select>
+
+          <input type="text" id="ubicacion" value="Guaranda" placeholder="Ubicación" required>
+
+          <select id="estado">
+            <option value="Disponible">Disponible</option>
+            <option value="Reservado">Reservado</option>
+            <option value="Vendido">Vendido</option>
+          </select>
+
+          <select id="etiqueta" class="full">
+            <option value="">Etiqueta comercial (opcional — ninguna)</option>
+            <option value="Recién llegado">Recién llegado</option>
+            <option value="Negociable">Negociable</option>
+            <option value="Único dueño">Único dueño</option>
+            <option value="Oportunidad">Oportunidad</option>
+            <option value="Impecable">Impecable</option>
+          </select>
+
+          <input type="url" id="videoUrl" class="full" placeholder="Enlace de video TikTok (opcional — ej. https://www.tiktok.com/@cuenta/video/123...)">
+          <textarea id="descripcion" class="full" rows="3" placeholder="Descripción, extras, mantenimientos y estado general..." required></textarea>
+
+          <div class="checks-admin full">
+            <label><input type="checkbox" id="chkMatricula" checked> Matrícula al día</label>
+            <label><input type="checkbox" id="chkMultas" checked> Cero multas</label>
+            <label><input type="checkbox" id="chkTraspaso" checked> Traspaso directo</label>
+            <label><input type="checkbox" id="chkPrueba" checked> A toda prueba</label>
+          </div>
+
+          <div class="zona-fotos full">
+            <label style="display:block; font-weight:600; margin-bottom:0.5rem;">Fotos del vehículo</label>
+            <p style="font-size:0.82rem; color:var(--texto-suave); margin-bottom:0.75rem;">Selecciona varias fotos y <strong>haz clic sobre la que quieras como portada principal</strong>. Al editar puedes quitar fotos, cambiar portada o sumar nuevas.</p>
+            <input type="file" id="fotosInput" accept="image/*" multiple>
+            <div id="previewFotos" class="preview-grid"></div>
+          </div>
+
+          <button type="submit" id="btnPublicar" class="btn-primario full">Publicar vehículo</button>
+          <p id="estadoCarga" class="full" style="font-weight:600; color:#cbd5e1;"></p>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h2>Inventario publicado</h2>
+        <div id="listaAdmin" style="margin-top:0.75rem;">Cargando vehículos...</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
